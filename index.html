@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dextrose Calculator — Pharmacy Tool</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="15" y="2" width="6" height="32" rx="3" fill="white" opacity="0.9"/>
+          <rect x="2" y="15" width="32" height="6" rx="3" fill="white" opacity="0.9"/>
+          <rect x="8" y="8" width="6" height="6" rx="1.5" fill="white" opacity="0.3"/>
+          <rect x="22" y="22" width="6" height="6" rx="1.5" fill="white" opacity="0.3"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Dextrose Calculator</h1>
+          <span class="brand-sub">Pharmacy Mixing Tool</span>
+        </div>
+      </div>
+      <div class="header-badge">Rx</div>
+    </div>
+  </header>
+
+  <div class="disclaimer-bar" role="alert">
+    <svg class="disc-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+    </svg>
+    Always verify calculations independently before compounding. For use by licensed pharmacy professionals only.
+  </div>
+
+  <main class="app-main">
+    <div class="container">
+
+      <!-- Mode Selection Tabs -->
+      <nav class="mode-tabs" role="tablist" aria-label="Calculator modes">
+        <button class="tab-btn active" role="tab" data-mode="A" aria-selected="true" aria-controls="panel-A">
+          <span class="tab-letter">A</span>
+          <div class="tab-text">
+            <span class="tab-label">Stock to Target</span>
+            <span class="tab-desc">Dilute to target %</span>
+          </div>
+        </button>
+        <button class="tab-btn" role="tab" data-mode="B" aria-selected="false" aria-controls="panel-B">
+          <span class="tab-letter">B</span>
+          <div class="tab-text">
+            <span class="tab-label">Mix Two Solutions</span>
+            <span class="tab-desc">Find resulting %</span>
+          </div>
+        </button>
+        <button class="tab-btn" role="tab" data-mode="C" aria-selected="false" aria-controls="panel-C">
+          <span class="tab-letter">C</span>
+          <div class="tab-text">
+            <span class="tab-label">Dextrose + Saline</span>
+            <span class="tab-desc">Stock + NS mixture</span>
+          </div>
+        </button>
+      </nav>
+
+      <!-- Calculator Card -->
+      <div class="calculator-card">
+
+        <!-- ── MODE A ── -->
+        <div id="panel-A" class="mode-panel" role="tabpanel" aria-labelledby="tab-A">
+          <div class="panel-header">
+            <h2>Make Target % from Stock</h2>
+            <p>Dilute a concentrated dextrose stock to reach a lower target concentration. Common for TPN and pediatric fluid preparation.</p>
+          </div>
+
+          <div class="input-grid">
+            <div class="field-group">
+              <label class="field-label" for="a-stock">Stock Concentration (%)</label>
+              <input class="field-input" type="number" id="a-stock" placeholder="e.g. 50" min="0.1" max="100" step="0.1" autocomplete="off">
+              <div class="chips" aria-label="Stock presets">
+                <button class="chip" type="button" data-for="a-stock" data-val="50">D50W</button>
+                <button class="chip" type="button" data-for="a-stock" data-val="70">D70W</button>
+                <button class="chip" type="button" data-for="a-stock" data-val="25">D25W</button>
+                <button class="chip" type="button" data-for="a-stock" data-val="10">D10W</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-target">Target Concentration (%)</label>
+              <input class="field-input" type="number" id="a-target" placeholder="e.g. 15" min="0.1" max="100" step="0.1" autocomplete="off">
+              <div class="chips" aria-label="Target presets">
+                <button class="chip" type="button" data-for="a-target" data-val="5">D5W</button>
+                <button class="chip" type="button" data-for="a-target" data-val="10">D10W</button>
+                <button class="chip" type="button" data-for="a-target" data-val="12.5">D12.5W</button>
+                <button class="chip" type="button" data-for="a-target" data-val="15">D15W</button>
+                <button class="chip" type="button" data-for="a-target" data-val="20">D20W</button>
+                <button class="chip" type="button" data-for="a-target" data-val="25">D25W</button>
+                <button class="chip" type="button" data-for="a-target" data-val="30">D30W</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="a-volume">Final Volume (mL)</label>
+              <input class="field-input" type="number" id="a-volume" placeholder="e.g. 100" min="0.1" step="0.1" autocomplete="off">
+              <div class="chips" aria-label="Volume presets">
+                <button class="chip" type="button" data-for="a-volume" data-val="50">50 mL</button>
+                <button class="chip" type="button" data-for="a-volume" data-val="100">100 mL</button>
+                <button class="chip" type="button" data-for="a-volume" data-val="250">250 mL</button>
+                <button class="chip" type="button" data-for="a-volume" data-val="500">500 mL</button>
+                <button class="chip" type="button" data-for="a-volume" data-val="1000">1 L</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Diluent</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="a-diluent" value="SW" checked>
+                  <span class="radio-custom"></span>
+                  <span class="radio-text">Sterile Water for Injection (SWFI)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="a-diluent" value="NS">
+                  <span class="radio-custom"></span>
+                  <span class="radio-text">Normal Saline (0.9% NaCl)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="a-diluent" value="HNS">
+                  <span class="radio-custom"></span>
+                  <span class="radio-text">Half Normal Saline (0.45% NaCl)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button class="calc-btn" id="calc-A" type="button">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM14 10a1 1 0 00-1 1v4a1 1 0 102 0v-4a1 1 0 00-1-1zM11 14a1 1 0 011-1h4a1 1 0 110 2h-4a1 1 0 01-1-1z"/>
+            </svg>
+            Calculate
+          </button>
+        </div>
+
+        <!-- ── MODE B ── -->
+        <div id="panel-B" class="mode-panel hidden" role="tabpanel" aria-labelledby="tab-B">
+          <div class="panel-header">
+            <h2>Mix Two Dextrose Solutions</h2>
+            <p>Find the resulting dextrose concentration when two known solutions are combined.</p>
+          </div>
+
+          <div class="two-col">
+            <div class="solution-block">
+              <div class="solution-block-header sol-1-header">Solution 1</div>
+              <div class="field-group">
+                <label class="field-label" for="b-conc1">Concentration (%)</label>
+                <input class="field-input" type="number" id="b-conc1" placeholder="e.g. 50" min="0" max="100" step="0.1" autocomplete="off">
+                <div class="chips">
+                  <button class="chip" type="button" data-for="b-conc1" data-val="70">D70W</button>
+                  <button class="chip" type="button" data-for="b-conc1" data-val="50">D50W</button>
+                  <button class="chip" type="button" data-for="b-conc1" data-val="25">D25W</button>
+                  <button class="chip" type="button" data-for="b-conc1" data-val="10">D10W</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="b-vol1">Volume (mL)</label>
+                <input class="field-input" type="number" id="b-vol1" placeholder="e.g. 50" min="0" step="0.1" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="mix-plus" aria-hidden="true">+</div>
+
+            <div class="solution-block">
+              <div class="solution-block-header sol-2-header">Solution 2</div>
+              <div class="field-group">
+                <label class="field-label" for="b-conc2">Concentration (%)</label>
+                <input class="field-input" type="number" id="b-conc2" placeholder="e.g. 10" min="0" max="100" step="0.1" autocomplete="off">
+                <div class="chips">
+                  <button class="chip" type="button" data-for="b-conc2" data-val="10">D10W</button>
+                  <button class="chip" type="button" data-for="b-conc2" data-val="5">D5W</button>
+                  <button class="chip" type="button" data-for="b-conc2" data-val="0">SW (0%)</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="b-vol2">Volume (mL)</label>
+                <input class="field-input" type="number" id="b-vol2" placeholder="e.g. 50" min="0" step="0.1" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <button class="calc-btn" id="calc-B" type="button">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM14 10a1 1 0 00-1 1v4a1 1 0 102 0v-4a1 1 0 00-1-1zM11 14a1 1 0 011-1h4a1 1 0 110 2h-4a1 1 0 01-1-1z"/>
+            </svg>
+            Calculate
+          </button>
+        </div>
+
+        <!-- ── MODE C ── -->
+        <div id="panel-C" class="mode-panel hidden" role="tabpanel" aria-labelledby="tab-C">
+          <div class="panel-header">
+            <h2>Dextrose + Normal Saline</h2>
+            <p>Mix a dextrose stock (D50W/D70W) with Normal Saline to prepare a dextrose-in-saline solution.</p>
+          </div>
+
+          <div class="input-grid">
+            <div class="field-group">
+              <label class="field-label" for="c-stock">Dextrose Stock (%)</label>
+              <input class="field-input" type="number" id="c-stock" value="50" placeholder="e.g. 50" min="0.1" max="100" step="0.1" autocomplete="off">
+              <div class="chips">
+                <button class="chip" type="button" data-for="c-stock" data-val="50">D50W</button>
+                <button class="chip" type="button" data-for="c-stock" data-val="70">D70W</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="c-target">Target Dextrose (%)</label>
+              <input class="field-input" type="number" id="c-target" placeholder="e.g. 5" min="0.1" max="100" step="0.1" autocomplete="off">
+              <div class="chips">
+                <button class="chip" type="button" data-for="c-target" data-val="5">D5</button>
+                <button class="chip" type="button" data-for="c-target" data-val="10">D10</button>
+                <button class="chip" type="button" data-for="c-target" data-val="12.5">D12.5</button>
+                <button class="chip" type="button" data-for="c-target" data-val="15">D15</button>
+                <button class="chip" type="button" data-for="c-target" data-val="20">D20</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="c-volume">Final Volume (mL)</label>
+              <input class="field-input" type="number" id="c-volume" placeholder="e.g. 1000" min="0.1" step="0.1" autocomplete="off">
+              <div class="chips">
+                <button class="chip" type="button" data-for="c-volume" data-val="100">100 mL</button>
+                <button class="chip" type="button" data-for="c-volume" data-val="250">250 mL</button>
+                <button class="chip" type="button" data-for="c-volume" data-val="500">500 mL</button>
+                <button class="chip" type="button" data-for="c-volume" data-val="1000">1 L</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Saline Base</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="c-saline" value="0.9" checked>
+                  <span class="radio-custom"></span>
+                  <span class="radio-text">0.9% NaCl (Normal Saline)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="c-saline" value="0.45">
+                  <span class="radio-custom"></span>
+                  <span class="radio-text">0.45% NaCl (Half Normal Saline)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button class="calc-btn" id="calc-C" type="button">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM14 10a1 1 0 00-1 1v4a1 1 0 102 0v-4a1 1 0 00-1-1zM11 14a1 1 0 011-1h4a1 1 0 110 2h-4a1 1 0 01-1-1z"/>
+            </svg>
+            Calculate
+          </button>
+        </div>
+
+      </div><!-- /.calculator-card -->
+
+      <!-- Results Panel -->
+      <div id="results-panel" class="results-card hidden" aria-live="polite"></div>
+
+    </div><!-- /.container -->
+  </main>
+
+  <footer class="app-footer">
+    <p>Dextrose Calculator v1.0 &nbsp;|&nbsp; For use by licensed pharmacy professionals only.</p>
+    <p>Verify all calculations before compounding. This tool does not replace professional judgment or institutional protocols.</p>
+  </footer>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
