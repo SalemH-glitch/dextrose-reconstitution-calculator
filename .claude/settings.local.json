@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check calculator.js)",
+      "WebFetch(domain:github.com)"
+    ]
+  }
+}

@@ -495,6 +495,25 @@ function validate(fields) {
   return null;
 }
 
+// ── RxBar integration ────────────────────────────────────────────────────
+
+let _rxbar = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.RxBar) {
+    _rxbar = new RxBar('dextrose');
+  }
+});
+
+// Pre-fill weight from patient record (for reference display)
+document.addEventListener('rxb:patient-selected', e => {
+  const p = e.detail;
+  // Dextrose calc doesn't use weight in formulas but future modes may
+  // Currently no direct field to fill; patient context is shown in the bar
+});
+
+// ── UI Event Wiring ────────────────────────────────────────────────────────
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ── Tab switching ──
@@ -549,6 +568,12 @@ document.addEventListener('DOMContentLoaded', () => {
       getRadio('a-diluent') || 'SW'
     );
     renderResults(result);
+    if (!result.error && _rxbar) {
+      _rxbar.saveCalculation('Mode A — Stock to Target',
+        { stockConc: result.stockConc, targetConc: result.targetConc, finalVol: result.finalVol, diluent: result.diluent },
+        { stockVol: result.stockVol, diluentVol: result.diluentVol, targetConc: result.targetConc, finalVol: result.finalVol, stockConc: result.stockConc }
+      );
+    }
   });
 
   // ── Mode B ──
@@ -568,6 +593,12 @@ document.addEventListener('DOMContentLoaded', () => {
       getVal('b-vol2')
     );
     renderResults(result);
+    if (!result.error && _rxbar) {
+      _rxbar.saveCalculation('Mode B — Mix Two Solutions',
+        { conc1: result.conc1, vol1: result.vol1, conc2: result.conc2, vol2: result.vol2 },
+        { finalConc: result.finalConc, finalVol: result.finalVol }
+      );
+    }
   });
 
   // ── Mode C ──
@@ -586,6 +617,12 @@ document.addEventListener('DOMContentLoaded', () => {
       parseFloat(getRadio('c-saline')) || 0.9
     );
     renderResults(result);
+    if (!result.error && _rxbar) {
+      _rxbar.saveCalculation('Mode C — Dextrose + Saline',
+        { stockConc: result.stockConc, targetConc: result.targetConc, finalVol: result.finalVol, salineStrength: result.salineStrength },
+        { stockVol: result.stockVol, nsVol: result.nsVol, targetConc: result.targetConc, finalVol: result.finalVol, finalSalineConc: result.finalSalineConc }
+      );
+    }
   });
 
   // ── Enter key triggers calculate in the active panel ──
