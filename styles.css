@@ -45,6 +45,45 @@
   --shadow-lg:  0 6px 24px rgba(0,0,0,0.12);
 }
 
+html[data-theme="dark"] {
+  --primary:        #2196F3;
+  --primary-hover:  #42A5F5;
+  --primary-dark:   #90CAF9;
+  --primary-bg:     rgba(21,101,192,0.18);
+  --primary-border: #1565C0;
+
+  --sol1:           #64B5F6;
+  --sol1-bg:        rgba(21,101,192,0.18);
+  --sol2:           #CE93D8;
+  --sol2-bg:        rgba(106,27,154,0.2);
+  --diluent:        #90A4AE;
+  --diluent-bg:     rgba(120,144,156,0.15);
+
+  --success:        #66BB6A;
+  --success-bg:     rgba(46,125,50,0.18);
+  --success-border: rgba(46,125,50,0.35);
+
+  --warning:        #FFA726;
+  --warning-bg:     rgba(230,81,0,0.15);
+  --warning-border: rgba(255,183,77,0.3);
+
+  --error:          #EF5350;
+  --error-bg:       rgba(198,40,40,0.15);
+  --error-border:   rgba(198,40,40,0.3);
+
+  --text:           #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted:     #6B7280;
+
+  --border:         #374151;
+  --bg:             #111827;
+  --card-bg:        #1F2937;
+
+  --shadow-sm:  0 1px 4px rgba(0,0,0,0.3);
+  --shadow-md:  0 3px 12px rgba(0,0,0,0.4);
+  --shadow-lg:  0 6px 24px rgba(0,0,0,0.5);
+}
+
 /* ── Reset & Base ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
